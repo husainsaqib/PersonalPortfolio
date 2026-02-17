@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohd Saqib - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #008BFF;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #334155;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+       .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa, #ec4899, #60a5fa);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease infinite, float 3s ease-in-out infinite;
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    transition: width 0.4s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 20px rgba(96, 165, 250, 0.5));
+}
+
+.logo:hover::after {
+    width: 100%;
+}
+
+@keyframes gradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: color 0.3s;
+            text-transform: capitalize;
+        }
+
+        .nav-links button:hover,
+        .nav-links button.active {
+            color: #60a5fa;
+        }
+
+        /* Hero Section */
+       .hero {
+  padding: 8rem 2rem 5rem;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: slideInDown 0.6s ease-out;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  font-size: 1.30rem;
+  color: #94a3b8;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.8s ease-out 0.3s backwards;
+  line-height: 1.6;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hover effects */
+.hero h1:hover {
+  animation: pulse 0.6s ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Optional: Add a subtle floating animation */
+.hero p {
+  animation: fadeIn 0.8s ease-out 0.3s backwards, float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #334155;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: #94a3b8;
+            font-size: 0.875rem;
+        }
+
+        .contact-info a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #60a5fa;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card:hover {
+            border-color: #3b82f6;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .icon {
+            color: #60a5fa;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .about-card {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .about-card h4 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        /* Experience Section */
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .experience-title {
+            color: #60a5fa;
+            font-size: 1.5rem;
+        }
+
+        .experience-list {
+            list-style: none;
+        }
+
+        .experience-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .experience-list li:before {
+            content: "•";
+            color: #60a5fa;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-5px);
+        }
+
+        .project-title {
+            color: #60a5fa;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-highlights {
+            margin: 1rem 0;
+        }
+
+        .project-highlights li {
+            font-size: 0.875rem;
+            padding: 0.25rem 0;
+            color: #cbd5e1;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tech-tag {
+            background: #334155;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        .project-link {
+            color: #60a5fa;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .project-link:hover {
+            color: #93c5fd;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .skill-category h4 {
+            color: #a78bfa;
+            margin-bottom: 1rem;
+        }
+
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-item {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid #475569;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: border-color 0.3s;
+        }
+
+        .skill-item:hover {
+            border-color: #3b82f6;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            border-top: 1px solid #334155;
+            padding: 2rem;
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Mohd Saqib</div>
+            <div class="nav-links">
+                <button onclick="showSection('about')" class="active">About</button>
+                <button onclick="showSection('experience')">Experience</button>
+                <button onclick="showSection('projects')">Projects</button>
+                <button onclick="showSection('skills')">Skills</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Data Scientist | Data Analyst </h1>
+        <p>Turning Data Into Actionable Insights</p>
+        <div class="hero-buttons">
+             <a href="{{ url_for('add') }}"  class="btn btn-secondary">
+                Contact Me
+            </a>
+            <a href="https://github.com/husainsaqib" target="_blank" class="btn btn-secondary">
+                💻 GitHub
+            </a>
+        </div>
+        <div class="contact-info">
+            <span>📍 New Delhi, India</span>
+            <span>📱 +91-7084059131</span>
+            <a href="https://linkedin.com/in/mohdsaqib10" target="_blank">🔗 LinkedIn</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- About Section -->
+        <div id="about" class="section active">
+            <div class="card">
+                <h3 class="section-title">
+                    <span class="icon">🎓</span>
+                    About Me
+                </h3>
+                <p style="color: #cbd5e1; margin-bottom: 1.5rem;">
+                   Aspiring Data Scientist and Python developer with strong problem-solving skills and hands-on experience in data analysis and automation. Passionate about transforming data into meaningful insights and practical solutions.
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h4>Education</h4>
+                        <p><strong>B.Tech (CSE)</strong> - 8.35 CGPA</p>
+                        <p>First Division with Distinction</p>
+                        <p style="margin-top: 1rem; font-size: 0.875rem; color: #94a3b8;">Intermediate: 86.8% (2020)</p>
+                        <p style="font-size: 0.875rem; color: #94a3b8;">High School: 86.2% (2018)</p>
+                    </div>
+                    <div class="about-card">
+                        <h4>Certifications</h4>
+                        <ul style="list-style: none;">
+                            <li style="padding: 0.25rem 0;">🏆 Mastering Data Structure and Algorithm in C/C++ from Udemy</li>
+                            <li style="padding: 0.25rem 0;">🏆 Python Programming Bootcamp from Udemy</li>
+                            <li style="padding: 0.25rem 0;">🏆 Data Analytics Job Simulation from Deloitte</li>
+                            <li style="padding: 0.25rem 0;">🏆 Data Visualisation from TATA</li>
+                            <li style="padding: 0.25rem 0;">🏆 SQL using AI Workshop</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        <div id="experience" class="section">
+            <h3 class="section-title">
+                <span class="icon">💼</span>
+                Work Experience
+            </h3>
+
+            <div class="card">
+                <div class="experience-header">
+                    <div>
+                        <h4 class="experience-title">Web Developer Intern</h4>
+                        <p style="color: #94a3b8;">Techpile Technology | Lucknow</p>
+                    </div>
+                    <span style="color: #94a3b8; font-size: 0.875rem;">Aug 2024 - Oct 2024</span>
+                </div>
+                <ul class="experience-list">
+                    <li>Developed web applications using C# and .Net Framework, contributing to 3+ client projects</li>
+                    <li>Designed and optimized SQL Server database schemas, improving data retrieval efficiency by 15%</li>
+                    <li>Built responsive front-end interfaces with HTML, CSS, and JavaScript, ensuring cross-device compatibility</li>
+                    <li>Integrated RESTful APIs to enable seamless front-end and back-end communication</li>
+                    <li>Debugged and fixed 10+ critical bugs, enhancing application performance and reliability</li>
+                    <li>Collaborated with a team of 5 developers in agile sprints, meeting project deadlines</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div id="projects" class="section">
+            <h3 class="section-title">
+                <span class="icon">💻</span>
+                Featured Projects
+            </h3>
+          
+                <div class="project-card">
+                    <h4 class="project-title">Resume Scanning System</h4>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                       A full-stack AI-powered resume screening system that automatically analyzes resumes, extracts key skills, and calculates an ATS match score based on job description requirements. The system provides an admin dashboard to view candidate insights, skill frequency charts, and a searchable resume table, enabling faster and more accurate hiring decisions.
+                    <div class="project-highlights">
+                        <strong style="color: #94a3b8; font-size: 0.875rem;">Key Features:</strong>
+                        <ul style="list-style: none; margin-top: 0.5rem;">
+                            <li>→ Automated resume parsing using Python</li>
+                            <li>→ Skill extraction and ranking using NLP</li>
+                            <li>→ Clean UI for viewing candidate details and resume insights</li>
+                        </ul>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Javascript</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">HTML/CSS</span>
+                    </div>
+                    <a href="https://github.com/husainsaqib/Resume-Scanning-System" target="_blank" class="project-link">
+                        💻 View on GitHub →
+                    </a>
+                </div>
+           
+             <div class="projects-grid">
+                <div class="project-card">
+                    <h4 class="project-title">Student Performance Indicator</h4>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                       A Machine Learning-powered system that predicts student performance based on historical data and identifies key factors affecting academic success.
+                    <div class="project-highlights">
+                        <strong style="color: #94a3b8; font-size: 0.875rem;">Key Features:</strong>
+                        <ul style="list-style: none; margin-top: 0.5rem;">
+                            <li>→ Data Cleaning and Preprocessing</li>
+                            <li>→ Feature Engineering and Selection</li>
+                            <li>→ Predictive Modeling using Scikit-learn</li>
+                        </ul>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Jupyter Notebook</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Numpy/Panda</span>
+                    </div>
+                    <a href="https://github.com/husainsaqib/mlproject" target="_blank" class="project-link">
+                        💻 View on GitHub →
+                    </a>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h4 class="project-title">AI Desktop Assistant</h4>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                        Voice-controlled desktop application with task automation and responsive GUI built using Python and Tkinter.
+                    </p>
+                    <div class="project-highlights">
+                        <strong style="color: #94a3b8; font-size: 0.875rem;">Key Features:</strong>
+                        <ul style="list-style: none; margin-top: 0.5rem;">
+                            <li>→ Voice command recognition</li>
+                            <li>→ Cross-platform compatibility</li>
+                            <li>→ Customizable settings</li>
+                        </ul>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Javascript</span>
+                        <span class="tech-tag">Tkinter</span>
+                        <span class="tech-tag">HTML/CSS</span>
+                    </div>
+                    <a href="https://github.com/husainsaqib/online-banking-system" target="_blank" class="project-link">
+                        💻 View on GitHub →
+                    </a>
+                </div>
+                <div class="project-card">
+                    <h4 class="project-title">Sales and Revenue Analysis Dashboard</h4>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                        Analyzed retail sales data to identify revenue trends, profit drivers, and underperforming categories.
+                    </p>
+                    <div class="project-highlights">
+                        <strong style="color: #94a3b8; font-size: 0.875rem;">Key Features:</strong>
+                        <ul style="list-style: none; margin-top: 0.5rem;">
+                            <li>→ KPI Monitoring</li>
+                            <li>→ Trend & Comparison Analysis</li>
+                            <li>→ Interactive Filtering</li>
+                        </ul>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Numpy/Pandas</span>
+                        <span class="tech-tag">Matplotlib/Plotly</span>
+                    </div>
+                    <a href="https://github.com/husainsaqib/Sales-and-Revenue-Analysis" target="_blank" class="project-link">
+                        💻 View on GitHub →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h4 class="project-title">Grocery Management System</h4>
+                    <p style="color: #cbd5e1; margin-bottom: 1rem;">
+                        Web-based inventory tracking and order processing system with role-based access control.
+                    </p>
+                    <div class="project-highlights">
+                        <strong style="color: #94a3b8; font-size: 0.875rem;">Key Features:</strong>
+                        <ul style="list-style: none; margin-top: 0.5rem;">
+                            <li>→ User authentication</li>
+                            <li>→ CRUD operations</li>
+                            <li>→ Responsive design</li>
+                        </ul>
+                    </div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">SQLite/MySQL</span>
+                        <span class="tech-tag">Bootstrap</span>
+                    </div>
+                    <a href="https://github.com/husainsaqib/My-grocery-App" target="_blank" class="project-link">
+                        💻 View on GitHub →
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Skills Section -->
+        <div id="skills" class="section">
+            <h3 class="section-title">
+                <span class="icon">⚡</span>
+                Technical Skills
+            </h3>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Languages</h4>
+                    <div class="skill-items">
+                        <span class="skill-item">Python</span>
+                        <span class="skill-item">C/C++</span>
+                        <span class="skill-item">JavaScript</span>
+                        <span class="skill-item">AI/ML</span>
+                        <span class="skill-item">SQL</span>
+
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Frameworks & Tools</h4>
+                    <div class="skill-items">
+                        <span class="skill-item">Numpy</span>
+                        <span class="skill-item">Pandas</span>
+                        <span class="skill-item">Scikit-learn</span>
+                        <span class="skill-item">Matplotlib</span>
+                        <span class="skill-item">Git & Github</span>
+                        <span class="skill-item">Docker</span>
+                        <span class="skill-item">Pycharm</span>
+                        <span class="skill-item">Jupyter Notebook</span>
+
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Database and Concepts</h4>
+                    <div class="skill-items">
+                        <span class="skill-item">Mysql</span>
+                        <span class="skill-item">MongoDB</span>
+                        <span class="skill-item">OOPS</span>
+                        <span class="skill-item">Data Modeling</span>
+                        <span class="skill-item">Data Cleaning</span>
+                        <span class="skill-item">Data Structure</span>
+                        <span class="skill-item">Exploratory Data Analysis</span>
+                        <span class="skill-item">Agile Methodology</span>
+
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Web</h4>
+                    <div class="skill-items">
+                        <span class="skill-item">HTML</span>
+                        <span class="skill-item">CSS</span>
+                        <span class="skill-item">React.js</span>
+                        <span class="skill-item">Bootstrap</span>
+                        <span class="skill-item">REST API</span>
+                        <span class="skill-item">Flask</span>
+                        <span class="skill-item">UI/UX Design</span>
+                    </div>
+                </div>
+                 <div class="skill-category">
+                    <h4>Soft Skills</h4>
+                    <div class="skill-items">
+                        <span class="skill-item">Team Management</span>
+                        <span class="skill-item">Communication</span>
+                        <span class="skill-item">Attention to Detail</span>
+                        <span class="skill-item">Problem-Solving</span>
+                        <span class="skill-item">Adaptability</span>
+                        <span class="skill-item">Documentation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Mohd Saqib. All rights reserved.</p>
+        <p style="font-size: 0.875rem; margin-top: 0.5rem;">Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update nav buttons
+            const buttons = document.querySelectorAll('.nav-links button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

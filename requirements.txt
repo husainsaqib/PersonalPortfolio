@@ -1,0 +1,6 @@
+flask
+gunicorn
+pandas
+matplotlib
+flask-sqlalchemy
+sqlalchemy.orm
